@@ -2,24 +2,24 @@ using System.Numerics;
 
 public class Faberge
 {
-    private const int Modulus = 998_244_353;
-
     public static BigInteger Height(BigInteger n, BigInteger m)
     {
-        int reducedTries = (int)(m % Modulus);
-        int terms = System.Math.Min((int)n, reducedTries);
-        long fallingFactorial = 1;
-        long factorial = 1;
-        long scaledSum = 0;
+        const int modulus = 998_244_353;
+        var reducedTries = (int)(m % modulus);
+        var terms = System.Math.Min((int)n, reducedTries);
+        var fallingFactorial = 1L;
+        var factorial = 1L;
+        var scaledSum = 0L;
 
-        for (int k = 1; k <= terms; k++)
+        for (var k = 1; k <= terms; k++)
         {
-            fallingFactorial = fallingFactorial * (reducedTries - k + 1) % Modulus;
-            factorial = factorial * k % Modulus;
-            scaledSum = (scaledSum * k + fallingFactorial) % Modulus;
+            fallingFactorial = fallingFactorial * (reducedTries - k + 1) % modulus;
+            factorial = factorial * k % modulus;
+            scaledSum = (scaledSum * k + fallingFactorial) % modulus;
         }
 
-        BigInteger inverseFactorial = BigInteger.ModPow(factorial, Modulus - 2, Modulus);
-        return scaledSum * inverseFactorial % Modulus;
+        var inverseFactorial = BigInteger.ModPow(factorial, modulus - 2, modulus);
+
+        return scaledSum * inverseFactorial % modulus;
     }
 }

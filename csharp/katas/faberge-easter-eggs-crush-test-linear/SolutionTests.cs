@@ -33,14 +33,19 @@ public class SolutionTests
     public void MatchesBothOutcomesOfEachDrop()
     {
         var heights = new BigInteger[21];
-        for (int tries = 1; tries <= 50; tries++)
+        for (var tries = 1; tries <= 50; tries++)
         {
-            for (int eggs = heights.Length - 1; eggs >= 1; eggs--)
-            {
-                heights[eggs] = heights[eggs - 1] + 1 + heights[eggs];
-                Assert.That(Faberge.Height(eggs, tries), Is.EqualTo(heights[eggs] % 998244353),
-                    $"eggs = {eggs}, tries = {tries}");
-            }
+            CheckNextDrop(heights, tries);
+        }
+    }
+
+    private static void CheckNextDrop(BigInteger[] heights, int tries)
+    {
+        for (var eggs = heights.Length - 1; eggs >= 1; eggs--)
+        {
+            heights[eggs] = heights[eggs - 1] + 1 + heights[eggs];
+            Assert.That(Faberge.Height(eggs, tries), Is.EqualTo(heights[eggs] % 998244353),
+                $"eggs = {eggs}, tries = {tries}");
         }
     }
 }
