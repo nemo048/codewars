@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 
@@ -15,6 +14,9 @@ public class SolutionTests
         Assert.That(Cryptarithm.Alphametics(puzzle), Is.EqualTo(expected));
     }
 
+    [TestCase("AA + AA = BB")]
+    [TestCase("AB + BA = CDC")]
+    [TestCase("AA + AA + AA + AA + AA + AA + AA = BCD")]
     [TestCase("BIG + CAT = LION")]
     [TestCase("JIHGFEDC + IHGFEDCB + HGFEDCBA + GFEDCBAJ + FEDCBAJI + EDCBAJIH + DCBAJIHG = EFIADHADD")]
     public void ReturnsAValidEquation(string puzzle)
@@ -26,32 +28,25 @@ public class SolutionTests
         string[] numbers = sides[0].Split(" + ").Append(sides[1]).ToArray();
         Assert.That(numbers, Has.Length.EqualTo(words.Length));
 
-        var digitsByLetter = new Dictionary<char, char>();
-        var usedDigits = new HashSet<char>();
-
         for (int term = 0; term < words.Length; term++)
         {
             Assert.That(numbers[term], Has.Length.EqualTo(words[term].Length));
             Assert.That(numbers[term][0], Is.Not.EqualTo('0'));
-
-            for (int i = 0; i < words[term].Length; i++)
-            {
-                char letter = words[term][i];
-                char digit = numbers[term][i];
-                Assert.That(digit, Is.InRange('0', '9'));
-
-                if (digitsByLetter.TryGetValue(letter, out char assigned))
-                {
-                    Assert.That(digit, Is.EqualTo(assigned));
-                }
-                else
-                {
-                    Assert.That(usedDigits.Add(digit), Is.True);
-                    digitsByLetter.Add(letter, digit);
-                }
-            }
         }
 
+        AssertConsistentDigits(string.Concat(words), string.Concat(numbers));
         Assert.That(numbers[..^1].Sum(long.Parse), Is.EqualTo(long.Parse(numbers[^1])));
+    }
+
+    private static void AssertConsistentDigits(string letters, string digits)
+    {
+        foreach (char digit in digits)
+        {
+            Assert.That(digit, Is.InRange('0', '9'));
+        }
+
+        var pairs = letters.Zip(digits).Distinct().ToArray();
+        Assert.That(pairs.Length, Is.EqualTo(letters.Distinct().Count()), "A letter has multiple digits.");
+        Assert.That(pairs.Length, Is.EqualTo(digits.Distinct().Count()), "A digit represents multiple letters.");
     }
 }
