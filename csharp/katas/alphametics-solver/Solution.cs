@@ -4,174 +4,182 @@ using System.Linq;
 
 public class Cryptarithm
 {
-    public static string Alphametics(string s)
+    private sealed record Puzzle(string[] Addends, string Result);
+
+    private sealed record DigitMap(int[] ByLetter, bool[] Used, bool[] LeadingLetters);
+
+    // Column 1 holds the units. Each column starts with the previous carry.
+    private readonly record struct Position(int Column, int Row, int Sum);
+
+    private readonly record struct Assignment(char Letter, Position Before);
+
+    private sealed record SearchState(DigitMap Digits, Stack<Assignment> History)
     {
-        return new Solver(s).Solve();
+        public Position Current { get; set; } = new(1, 0, 0);
     }
 
-    private sealed class Solver
+    public static string Alphametics(string s)
     {
-        private readonly string _puzzle;
-        private readonly string[] _addends;
-        private readonly string _result;
-        private readonly int[] _digits = new int['Z' + 1];
-        private readonly bool[] _leadingLetters = new bool['Z' + 1];
-        private readonly bool[] _usedDigits = new bool[10];
+        var puzzle = ParsePuzzle(s);
+        var digits = CreateDigitMap(puzzle);
+        var state = new SearchState(digits, new Stack<Assignment>());
 
-        private readonly Stack<Assignment> _assignments = new();
+        Solve(puzzle, state);
 
-        // Column 1 holds the units. Each column starts with the previous carry.
-        private int _column = 1;
-        private int _row;
-        private int _sum;
+        return new string(s.Select(symbol => ReplaceLetter(symbol, digits)).ToArray());
+    }
 
-        private readonly record struct Assignment(char Letter, int Column, int Row, int Sum);
+    private static Puzzle ParsePuzzle(string equation)
+    {
+        var sides = equation.Split(" = ");
+        var addends = sides[0].Split(" + ");
 
-        public Solver(string puzzle)
+        return new Puzzle(addends, sides[1]);
+    }
+
+    private static DigitMap CreateDigitMap(Puzzle puzzle)
+    {
+        var byLetter = new int['Z' + 1];
+        Array.Fill(byLetter, -1);
+
+        var leadingLetters = new bool[byLetter.Length];
+        foreach (var word in puzzle.Addends.Append(puzzle.Result))
         {
-            _puzzle = puzzle;
-            var sides = puzzle.Split(" = ");
-            _addends = sides[0].Split(" + ");
-            _result = sides[1];
-
-            Array.Fill(_digits, -1);
-            foreach (var word in _addends.Append(_result))
-            {
-                _leadingLetters[word[0]] = true;
-            }
+            leadingLetters[word[0]] = true;
         }
 
-        public string Solve()
+        return new DigitMap(byLetter, new bool[10], leadingLetters);
+    }
+
+    private static char ReplaceLetter(char symbol, DigitMap digits)
+    {
+        if (!char.IsAsciiLetterUpper(symbol))
         {
-            var canContinue = true;
-            while (!IsSolved && canContinue)
-            {
-                canContinue = Advance() || Backtrack();
-            }
-
-            if (!IsSolved)
-            {
-                throw new InvalidOperationException("The puzzle has no solution.");
-            }
-
-            return new string(_puzzle.Select(ReplaceLetter).ToArray());
+            return symbol;
         }
 
-        private char ReplaceLetter(char symbol)
-        {
-            if (!char.IsAsciiLetterUpper(symbol))
-            {
-                return symbol;
-            }
+        return (char)('0' + digits.ByLetter[symbol]);
+    }
 
-            return (char)('0' + _digits[symbol]);
+    private static void Solve(Puzzle puzzle, SearchState state)
+    {
+        var canContinue = true;
+        while (canContinue && !IsSolved(puzzle, state.Current))
+        {
+            canContinue = Advance(puzzle, state) || Backtrack(puzzle, state);
         }
 
-        private bool IsSolved => _column > _result.Length && _sum == 0;
-
-        private bool Advance()
+        if (!canContinue)
         {
-            if (_column > _result.Length)
-            {
-                return false;
-            }
+            throw new InvalidOperationException("The puzzle has no solution.");
+        }
+    }
 
-            if (_row == _addends.Length)
-            {
-                return FinishColumn();
-            }
+    private static bool IsSolved(Puzzle puzzle, Position position)
+    {
+        return position.Column > puzzle.Result.Length && position.Sum == 0;
+    }
 
-            var word = _addends[_row];
-            if (word.Length < _column)
-            {
-                _row++;
+    private static bool Advance(Puzzle puzzle, SearchState state)
+    {
+        var (column, row, sum) = state.Current;
+        if (column > puzzle.Result.Length)
+        {
+            return false;
+        }
 
-                return true;
-            }
+        if (row == puzzle.Addends.Length)
+        {
+            return FinishColumn(puzzle, state);
+        }
 
-            var letter = word[^_column];
-            if (_digits[letter] < 0 && !TryNextDigit(letter, 0))
-            {
-                return false;
-            }
-
-            _sum += _digits[letter];
-            _row++;
+        var word = puzzle.Addends[row];
+        if (word.Length < column)
+        {
+            state.Current = new Position(column, row + 1, sum);
 
             return true;
         }
 
-        private bool FinishColumn()
+        var letter = word[^column];
+        if (state.Digits.ByLetter[letter] < 0 && !TryNextDigit(state, letter, 0))
         {
-            var letter = _result[^_column];
-            var digit = _sum % 10;
-            if (_digits[letter] != digit && !TryAssign(letter, digit))
-            {
-                return false;
-            }
-
-            _sum /= 10;
-            _column++;
-            _row = 0;
-
-            return true;
+            return false;
         }
 
-        private bool TryNextDigit(char letter, int firstDigit)
-        {
-            var assigned = false;
-            for (var digit = firstDigit; digit < 10 && !assigned; digit++)
-            {
-                assigned = TryAssign(letter, digit);
-            }
+        state.Current = new Position(column, row + 1, sum + state.Digits.ByLetter[letter]);
 
-            return assigned;
+        return true;
+    }
+
+    private static bool FinishColumn(Puzzle puzzle, SearchState state)
+    {
+        var (column, _, sum) = state.Current;
+        var letter = puzzle.Result[^column];
+        var digit = sum % 10;
+        if (state.Digits.ByLetter[letter] != digit && !TryAssign(state, letter, digit))
+        {
+            return false;
         }
 
-        private bool TryAssign(char letter, int digit)
+        state.Current = new Position(column + 1, 0, sum / 10);
+
+        return true;
+    }
+
+    private static bool TryNextDigit(SearchState state, char letter, int firstDigit)
+    {
+        var assigned = false;
+        for (var digit = firstDigit; digit < 10 && !assigned; digit++)
         {
-            var isLeadingZero = digit == 0 && _leadingLetters[letter];
-            if (_digits[letter] >= 0 || _usedDigits[digit] || isLeadingZero)
-            {
-                return false;
-            }
-
-            _assignments.Push(new Assignment(letter, _column, _row, _sum));
-            _digits[letter] = digit;
-            _usedDigits[digit] = true;
-
-            return true;
+            assigned = TryAssign(state, letter, digit);
         }
 
-        private bool Backtrack()
-        {
-            var foundAlternative = false;
-            while (!foundAlternative && _assignments.TryPop(out var assignment))
-            {
-                foundAlternative = RetryAssignment(assignment);
-            }
+        return assigned;
+    }
 
-            return foundAlternative;
+    private static bool TryAssign(SearchState state, char letter, int digit)
+    {
+        var digits = state.Digits;
+        var isLeadingZero = digit == 0 && digits.LeadingLetters[letter];
+        if (digits.ByLetter[letter] >= 0 || digits.Used[digit] || isLeadingZero)
+        {
+            return false;
         }
 
-        private bool RetryAssignment(Assignment assignment)
+        state.History.Push(new Assignment(letter, state.Current));
+        digits.ByLetter[letter] = digit;
+        digits.Used[digit] = true;
+
+        return true;
+    }
+
+    private static bool Backtrack(Puzzle puzzle, SearchState state)
+    {
+        var foundAlternative = false;
+        while (!foundAlternative && state.History.TryPop(out var assignment))
         {
-            var letter = assignment.Letter;
-            var previousDigit = _digits[letter];
-            _usedDigits[previousDigit] = false;
-            _digits[letter] = -1;
-
-            // The result digit is fixed by the sum. Only addends have alternatives.
-            if (assignment.Row == _addends.Length)
-            {
-                return false;
-            }
-
-            _column = assignment.Column;
-            _row = assignment.Row;
-            _sum = assignment.Sum;
-
-            return TryNextDigit(letter, previousDigit + 1);
+            foundAlternative = RetryAssignment(puzzle, state, assignment);
         }
+
+        return foundAlternative;
+    }
+
+    private static bool RetryAssignment(Puzzle puzzle, SearchState state, Assignment assignment)
+    {
+        var letter = assignment.Letter;
+        var previousDigit = state.Digits.ByLetter[letter];
+        state.Digits.Used[previousDigit] = false;
+        state.Digits.ByLetter[letter] = -1;
+
+        // The result digit is fixed by the sum. Only addends have alternatives.
+        if (assignment.Before.Row == puzzle.Addends.Length)
+        {
+            return false;
+        }
+
+        state.Current = assignment.Before;
+
+        return TryNextDigit(state, letter, previousDigit + 1);
     }
 }
