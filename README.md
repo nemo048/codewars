@@ -4,6 +4,7 @@
 
 | Ката | Уровень | Код и тесты |
 | --- | --- | --- |
+| [Loopover](https://www.codewars.com/kata/5c1d796370fee68b1e000611) | 1 kyu | [csharp/katas/loopover](csharp/katas/loopover/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/alphametics-solver](csharp/katas/alphametics-solver/) |
 
 ## Быстрый старт для C#
