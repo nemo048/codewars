@@ -8,14 +8,16 @@ public class Cryptarithm
 
     private sealed record DigitMap(int[] ByLetter, bool[] Used, bool[] LeadingLetters);
 
-    // Column 1 holds the units. Each column starts with the previous carry.
-    private readonly record struct Position(int Column, int Row, int Sum);
+    private readonly record struct Position(int Column, int Row, int Sum)
+    {
+        public static Position UnitsColumn => new(Column: 1, Row: 0, Sum: 0);
+    }
 
     private readonly record struct Assignment(char Letter, Position Before);
 
     private sealed record SearchState(DigitMap Digits, Stack<Assignment> History)
     {
-        public Position Current { get; set; } = new(1, 0, 0);
+        public Position Current { get; set; } = Position.UnitsColumn;
     }
 
     public static string Alphametics(string s)
@@ -122,7 +124,8 @@ public class Cryptarithm
             return false;
         }
 
-        state.Current = new Position(column + 1, 0, sum / 10);
+        var carry = sum / 10;
+        state.Current = new Position(column + 1, 0, carry);
 
         return true;
     }
@@ -172,8 +175,8 @@ public class Cryptarithm
         state.Digits.Used[previousDigit] = false;
         state.Digits.ByLetter[letter] = -1;
 
-        // The result digit is fixed by the sum. Only addends have alternatives.
-        if (assignment.Before.Row == puzzle.Addends.Length)
+        var isFixedResultDigit = assignment.Before.Row == puzzle.Addends.Length;
+        if (isFixedResultDigit)
         {
             return false;
         }

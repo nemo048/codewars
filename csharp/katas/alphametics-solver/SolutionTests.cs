@@ -3,7 +3,6 @@ using NUnit.Framework;
 
 public class SolutionTests
 {
-    // Sample Tests from https://www.codewars.com/kata/5b5fe164b88263ad3d00250b/train/csharp
     [TestCase("SEND + MORE = MONEY", "9567 + 1085 = 10652")]
     [TestCase("ZEROES + ONES = BINARY", "698392 + 3192 = 701584")]
     [TestCase("COUPLE + COUPLE = QUARTET", "653924 + 653924 = 1307848")]
