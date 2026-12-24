@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 public class Cryptarithm
@@ -17,6 +18,15 @@ public class Cryptarithm
         private readonly bool[] _leadingLetters = new bool['Z' + 1];
         private readonly bool[] _usedDigits = new bool[10];
 
+        private readonly Stack<Assignment> _assignments = new();
+
+        // Column 1 holds the units. Each column starts with the previous carry.
+        private int _column = 1;
+        private int _row;
+        private int _sum;
+
+        private readonly record struct Assignment(char Letter, int Column, int Row, int Sum);
+
         public Solver(string puzzle)
         {
             _puzzle = puzzle;
@@ -33,7 +43,13 @@ public class Cryptarithm
 
         public string Solve()
         {
-            if (!SolveColumn(1, 0, 0))
+            var canContinue = true;
+            while (!IsSolved && canContinue)
+            {
+                canContinue = Advance() || Backtrack();
+            }
+
+            if (!IsSolved)
             {
                 throw new InvalidOperationException("The puzzle has no solution.");
             }
@@ -51,94 +67,111 @@ public class Cryptarithm
             return (char)('0' + _digits[symbol]);
         }
 
-        // Column 1 is the units column. The running sum starts with the incoming carry.
-        private bool SolveColumn(int column, int row, int sum)
+        private bool IsSolved => _column > _result.Length && _sum == 0;
+
+        private bool Advance()
         {
-            if (column > _result.Length)
-            {
-                return sum == 0;
-            }
-
-            if (row == _addends.Length)
-            {
-                return CheckResultDigit(column, sum);
-            }
-
-            var word = _addends[row];
-            if (word.Length < column)
-            {
-                return SolveColumn(column, row + 1, sum);
-            }
-
-            var letter = word[^column];
-            if (_digits[letter] >= 0)
-            {
-                return SolveColumn(column, row + 1, sum + _digits[letter]);
-            }
-
-            return TryAddendDigits(letter, column, row, sum);
-        }
-
-        private bool TryAddendDigits(char letter, int column, int row, int sum)
-        {
-            var solved = false;
-            for (var digit = 0; digit < 10 && !solved; digit++)
-            {
-                solved = TryDigit(letter, digit, column, row + 1, sum + digit);
-            }
-
-            return solved;
-        }
-
-        private bool TryDigit(char letter, int digit, int nextColumn, int nextRow, int nextSum)
-        {
-            if (!TryAssign(letter, digit))
+            if (_column > _result.Length)
             {
                 return false;
             }
 
-            if (SolveColumn(nextColumn, nextRow, nextSum))
+            if (_row == _addends.Length)
             {
+                return FinishColumn();
+            }
+
+            var word = _addends[_row];
+            if (word.Length < _column)
+            {
+                _row++;
+
                 return true;
             }
 
-            Unassign(letter);
-
-            return false;
-        }
-
-        private bool CheckResultDigit(int column, int sum)
-        {
-            var letter = _result[^column];
-            var digit = sum % 10;
-            var carry = sum / 10;
-
-            if (_digits[letter] >= 0)
+            var letter = word[^_column];
+            if (_digits[letter] < 0 && !TryNextDigit(letter, 0))
             {
-                return _digits[letter] == digit && SolveColumn(column + 1, 0, carry);
+                return false;
             }
 
-            return TryDigit(letter, digit, column + 1, 0, carry);
+            _sum += _digits[letter];
+            _row++;
+
+            return true;
+        }
+
+        private bool FinishColumn()
+        {
+            var letter = _result[^_column];
+            var digit = _sum % 10;
+            if (_digits[letter] != digit && !TryAssign(letter, digit))
+            {
+                return false;
+            }
+
+            _sum /= 10;
+            _column++;
+            _row = 0;
+
+            return true;
+        }
+
+        private bool TryNextDigit(char letter, int firstDigit)
+        {
+            var assigned = false;
+            for (var digit = firstDigit; digit < 10 && !assigned; digit++)
+            {
+                assigned = TryAssign(letter, digit);
+            }
+
+            return assigned;
         }
 
         private bool TryAssign(char letter, int digit)
         {
             var isLeadingZero = digit == 0 && _leadingLetters[letter];
-            if (_usedDigits[digit] || isLeadingZero)
+            if (_digits[letter] >= 0 || _usedDigits[digit] || isLeadingZero)
             {
                 return false;
             }
 
+            _assignments.Push(new Assignment(letter, _column, _row, _sum));
             _digits[letter] = digit;
             _usedDigits[digit] = true;
 
             return true;
         }
 
-        private void Unassign(char letter)
+        private bool Backtrack()
         {
-            _usedDigits[_digits[letter]] = false;
+            var foundAlternative = false;
+            while (!foundAlternative && _assignments.TryPop(out var assignment))
+            {
+                foundAlternative = RetryAssignment(assignment);
+            }
+
+            return foundAlternative;
+        }
+
+        private bool RetryAssignment(Assignment assignment)
+        {
+            var letter = assignment.Letter;
+            var previousDigit = _digits[letter];
+            _usedDigits[previousDigit] = false;
             _digits[letter] = -1;
+
+            // The result digit is fixed by the sum. Only addends have alternatives.
+            if (assignment.Row == _addends.Length)
+            {
+                return false;
+            }
+
+            _column = assignment.Column;
+            _row = assignment.Row;
+            _sum = assignment.Sum;
+
+            return TryNextDigit(letter, previousDigit + 1);
         }
     }
 }
