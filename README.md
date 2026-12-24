@@ -4,6 +4,7 @@
 
 | Ката | Уровень | Код и тесты |
 | --- | --- | --- |
+| [7×7 Skyscrapers](https://www.codewars.com/kata/5917a2205ffc30ec3a0000a8) | 1 kyu | [csharp/katas/7x7-skyscrapers](csharp/katas/7x7-skyscrapers/) |
 | [BECOME IMMORTAL](https://www.codewars.com/kata/59568be9cc15b57637000054) | 1 kyu | [csharp/katas/become-immortal](csharp/katas/become-immortal/) |
 | [Faberge easter eggs crush test \[linear\]](https://www.codewars.com/kata/5976c5a5cd933a7bbd000029) | 1 kyu | [csharp/katas/faberge-easter-eggs-crush-test-linear](csharp/katas/faberge-easter-eggs-crush-test-linear/) |
 | [Loopover](https://www.codewars.com/kata/5c1d796370fee68b1e000611) | 1 kyu | [csharp/katas/loopover](csharp/katas/loopover/) |
