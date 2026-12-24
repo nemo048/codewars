@@ -45,7 +45,6 @@ public class Cryptarithm
         {
             if (!char.IsAsciiLetterUpper(symbol))
             {
-
                 return symbol;
             }
 
@@ -57,27 +56,23 @@ public class Cryptarithm
         {
             if (column > _result.Length)
             {
-
                 return sum == 0;
             }
 
             if (row == _addends.Length)
             {
-
                 return CheckResultDigit(column, sum);
             }
 
             var word = _addends[row];
             if (word.Length < column)
             {
-
                 return SolveColumn(column, row + 1, sum);
             }
 
             var letter = word[^column];
             if (_digits[letter] >= 0)
             {
-
                 return SolveColumn(column, row + 1, sum + _digits[letter]);
             }
 
@@ -99,13 +94,11 @@ public class Cryptarithm
         {
             if (!TryAssign(letter, digit))
             {
-
                 return false;
             }
 
             if (SolveColumn(nextColumn, nextRow, nextSum))
             {
-
                 return true;
             }
 
@@ -122,7 +115,6 @@ public class Cryptarithm
 
             if (_digits[letter] >= 0)
             {
-
                 return _digits[letter] == digit && SolveColumn(column + 1, 0, carry);
             }
 
@@ -134,7 +126,6 @@ public class Cryptarithm
             var isLeadingZero = digit == 0 && _leadingLetters[letter];
             if (_usedDigits[digit] || isLeadingZero)
             {
-
                 return false;
             }
 
