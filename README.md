@@ -10,6 +10,7 @@
 | [Loopover](https://www.codewars.com/kata/5c1d796370fee68b1e000611) | 1 kyu | [csharp/katas/loopover](csharp/katas/loopover/) |
 | [Simple Interactive Interpreter](https://www.codewars.com/kata/52ffcfa4aff455b3c2000750) | 1 kyu | [csharp/katas/simple-interactive-interpreter](csharp/katas/simple-interactive-interpreter/) |
 | [Tiny Three-Pass Compiler](https://www.codewars.com/kata/5265b0885fda8eac5900093b) | 1 kyu | [csharp/katas/tiny-three-pass-compiler](csharp/katas/tiny-three-pass-compiler/) |
+| [Pisano Period - Performance Edition](https://www.codewars.com/kata/65de16794ccda6356de32bfa) | 2 kyu | [csharp/katas/pisano-period-performance-edition](csharp/katas/pisano-period-performance-edition/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/alphametics-solver](csharp/katas/alphametics-solver/) |
 
 ## Быстрый старт для C#
