@@ -20,12 +20,12 @@ public class Cryptarithm
         public Solver(string puzzle)
         {
             _puzzle = puzzle;
-            string[] sides = puzzle.Split(" = ");
+            var sides = puzzle.Split(" = ");
             _addends = sides[0].Split(" + ");
             _result = sides[1];
 
             Array.Fill(_digits, -1);
-            foreach (string word in _addends.Append(_result))
+            foreach (var word in _addends.Append(_result))
             {
                 _leadingLetters[word[0]] = true;
             }
@@ -45,6 +45,7 @@ public class Cryptarithm
         {
             if (!char.IsAsciiLetterUpper(symbol))
             {
+
                 return symbol;
             }
 
@@ -56,23 +57,27 @@ public class Cryptarithm
         {
             if (column > _result.Length)
             {
+
                 return sum == 0;
             }
 
             if (row == _addends.Length)
             {
+
                 return CheckResultDigit(column, sum);
             }
 
-            string word = _addends[row];
+            var word = _addends[row];
             if (word.Length < column)
             {
+
                 return SolveColumn(column, row + 1, sum);
             }
 
-            char letter = word[^column];
+            var letter = word[^column];
             if (_digits[letter] >= 0)
             {
+
                 return SolveColumn(column, row + 1, sum + _digits[letter]);
             }
 
@@ -81,8 +86,8 @@ public class Cryptarithm
 
         private bool TryAddendDigits(char letter, int column, int row, int sum)
         {
-            bool solved = false;
-            for (int digit = 0; digit < 10 && !solved; digit++)
+            var solved = false;
+            for (var digit = 0; digit < 10 && !solved; digit++)
             {
                 solved = TryDigit(letter, digit, column, row + 1, sum + digit);
             }
@@ -94,26 +99,30 @@ public class Cryptarithm
         {
             if (!TryAssign(letter, digit))
             {
+
                 return false;
             }
 
             if (SolveColumn(nextColumn, nextRow, nextSum))
             {
+
                 return true;
             }
 
             Unassign(letter);
+
             return false;
         }
 
         private bool CheckResultDigit(int column, int sum)
         {
-            char letter = _result[^column];
-            int digit = sum % 10;
-            int carry = sum / 10;
+            var letter = _result[^column];
+            var digit = sum % 10;
+            var carry = sum / 10;
 
             if (_digits[letter] >= 0)
             {
+
                 return _digits[letter] == digit && SolveColumn(column + 1, 0, carry);
             }
 
@@ -122,14 +131,16 @@ public class Cryptarithm
 
         private bool TryAssign(char letter, int digit)
         {
-            bool isLeadingZero = digit == 0 && _leadingLetters[letter];
+            var isLeadingZero = digit == 0 && _leadingLetters[letter];
             if (_usedDigits[digit] || isLeadingZero)
             {
+
                 return false;
             }
 
             _digits[letter] = digit;
             _usedDigits[digit] = true;
+
             return true;
         }
 
