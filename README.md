@@ -8,6 +8,7 @@
 | [BECOME IMMORTAL](https://www.codewars.com/kata/59568be9cc15b57637000054) | 1 kyu | [csharp/katas/become-immortal](csharp/katas/become-immortal/) |
 | [Faberge easter eggs crush test \[linear\]](https://www.codewars.com/kata/5976c5a5cd933a7bbd000029) | 1 kyu | [csharp/katas/faberge-easter-eggs-crush-test-linear](csharp/katas/faberge-easter-eggs-crush-test-linear/) |
 | [Loopover](https://www.codewars.com/kata/5c1d796370fee68b1e000611) | 1 kyu | [csharp/katas/loopover](csharp/katas/loopover/) |
+| [Simple Interactive Interpreter](https://www.codewars.com/kata/52ffcfa4aff455b3c2000750) | 1 kyu | [csharp/katas/simple-interactive-interpreter](csharp/katas/simple-interactive-interpreter/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/alphametics-solver](csharp/katas/alphametics-solver/) |
 
 ## Быстрый старт для C#
