@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 public static class Loopover
 {
-    public static List<string>? Solve(char[][] mixedUpBoard, char[][] solvedBoard)
+    [return: MaybeNull]
+    public static List<string> Solve(char[][] mixedUpBoard, char[][] solvedBoard)
     {
         var board = mixedUpBoard.SelectMany(row => row).ToArray();
         var goal = solvedBoard.SelectMany(row => row).ToArray();
