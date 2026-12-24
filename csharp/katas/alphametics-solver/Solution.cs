@@ -43,7 +43,12 @@ public class Cryptarithm
 
         private char ReplaceLetter(char symbol)
         {
-            return char.IsAsciiLetterUpper(symbol) ? (char)('0' + _digits[symbol]) : symbol;
+            if (!char.IsAsciiLetterUpper(symbol))
+            {
+                return symbol;
+            }
+
+            return (char)('0' + _digits[symbol]);
         }
 
         // Column 1 is the units column. The running sum starts with the incoming carry.
