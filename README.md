@@ -14,6 +14,7 @@
 | [Loopover](https://www.codewars.com/kata/5c1d796370fee68b1e000611) | 1 kyu | [csharp/katas/1-kyu/loopover](csharp/katas/1-kyu/loopover/) |
 | [Simple Interactive Interpreter](https://www.codewars.com/kata/52ffcfa4aff455b3c2000750) | 1 kyu | [csharp/katas/1-kyu/simple-interactive-interpreter](csharp/katas/1-kyu/simple-interactive-interpreter/) |
 | [Tiny Three-Pass Compiler](https://www.codewars.com/kata/5265b0885fda8eac5900093b) | 1 kyu | [csharp/katas/1-kyu/tiny-three-pass-compiler](csharp/katas/1-kyu/tiny-three-pass-compiler/) |
+| [Algebraic Isomorphism](https://www.codewars.com/kata/5917f22dd2563a36a200009c) | 2 kyu | [csharp/katas/2-kyu/algebraic-isomorphism](csharp/katas/2-kyu/algebraic-isomorphism/) |
 | [Blaine is a pain](https://www.codewars.com/kata/59b47ff18bcb77a4d1000076) | 2 kyu | [csharp/katas/2-kyu/blaine-is-a-pain](csharp/katas/2-kyu/blaine-is-a-pain/) |
 | [Expression Transpiler](https://www.codewars.com/kata/597ccf7613d879c4cb00000f) | 2 kyu | [csharp/katas/2-kyu/expression-transpiler](csharp/katas/2-kyu/expression-transpiler/) |
 | [Pisano Period - Performance Edition](https://www.codewars.com/kata/65de16794ccda6356de32bfa) | 2 kyu | [csharp/katas/2-kyu/pisano-period-performance-edition](csharp/katas/2-kyu/pisano-period-performance-edition/) |
