@@ -14,6 +14,7 @@
 | [Loopover](https://www.codewars.com/kata/5c1d796370fee68b1e000611) | 1 kyu | [csharp/katas/1-kyu/loopover](csharp/katas/1-kyu/loopover/) |
 | [Simple Interactive Interpreter](https://www.codewars.com/kata/52ffcfa4aff455b3c2000750) | 1 kyu | [csharp/katas/1-kyu/simple-interactive-interpreter](csharp/katas/1-kyu/simple-interactive-interpreter/) |
 | [Tiny Three-Pass Compiler](https://www.codewars.com/kata/5265b0885fda8eac5900093b) | 1 kyu | [csharp/katas/1-kyu/tiny-three-pass-compiler](csharp/katas/1-kyu/tiny-three-pass-compiler/) |
+| [6 By 6 Skyscrapers](https://www.codewars.com/kata/5679d5a3f2272011d700000d) | 2 kyu | [csharp/katas/2-kyu/6-by-6-skyscrapers](csharp/katas/2-kyu/6-by-6-skyscrapers/) |
 | [Algebraic Isomorphism](https://www.codewars.com/kata/5917f22dd2563a36a200009c) | 2 kyu | [csharp/katas/2-kyu/algebraic-isomorphism](csharp/katas/2-kyu/algebraic-isomorphism/) |
 | [ASCII Games: Dance Dance Evolution I](https://www.codewars.com/kata/58f58dc3663082a4ba000033) | 2 kyu | [csharp/katas/2-kyu/ascii-games-dance-dance-evolution-i](csharp/katas/2-kyu/ascii-games-dance-dance-evolution-i/) |
 | [Assembler interpreter (part II)](https://www.codewars.com/kata/58e61f3d8ff24f774400002c) | 2 kyu | [csharp/katas/2-kyu/assembler-interpreter-part-ii](csharp/katas/2-kyu/assembler-interpreter-part-ii/) |
