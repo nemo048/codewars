@@ -21,6 +21,7 @@
 | [Expression Transpiler](https://www.codewars.com/kata/597ccf7613d879c4cb00000f) | 2 kyu | [csharp/katas/2-kyu/expression-transpiler](csharp/katas/2-kyu/expression-transpiler/) |
 | [Pisano Period - Performance Edition](https://www.codewars.com/kata/65de16794ccda6356de32bfa) | 2 kyu | [csharp/katas/2-kyu/pisano-period-performance-edition](csharp/katas/2-kyu/pisano-period-performance-edition/) |
 | [Power tower modulo m](https://www.codewars.com/kata/5a08b22b32b8b96f4700001c) | 2 kyu | [csharp/katas/2-kyu/power-tower-modulo-m](csharp/katas/2-kyu/power-tower-modulo-m/) |
+| [Symbolic differentiation of prefix expressions](https://www.codewars.com/kata/584daf7215ac503d5a0001ae) | 2 kyu | [csharp/katas/2-kyu/symbolic-differentiation-of-prefix-expressions](csharp/katas/2-kyu/symbolic-differentiation-of-prefix-expressions/) |
 | [Wumpus world](https://www.codewars.com/kata/625c70f8a071210030c8e22a) | 2 kyu | [csharp/katas/2-kyu/wumpus-world](csharp/katas/2-kyu/wumpus-world/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/3-kyu/alphametics-solver](csharp/katas/3-kyu/alphametics-solver/) |
 
