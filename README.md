@@ -18,6 +18,7 @@
 | [ASCII Games: Dance Dance Evolution I](https://www.codewars.com/kata/58f58dc3663082a4ba000033) | 2 kyu | [csharp/katas/2-kyu/ascii-games-dance-dance-evolution-i](csharp/katas/2-kyu/ascii-games-dance-dance-evolution-i/) |
 | [Assembler interpreter (part II)](https://www.codewars.com/kata/58e61f3d8ff24f774400002c) | 2 kyu | [csharp/katas/2-kyu/assembler-interpreter-part-ii](csharp/katas/2-kyu/assembler-interpreter-part-ii/) |
 | [Blaine is a pain](https://www.codewars.com/kata/59b47ff18bcb77a4d1000076) | 2 kyu | [csharp/katas/2-kyu/blaine-is-a-pain](csharp/katas/2-kyu/blaine-is-a-pain/) |
+| [Constructing a car #3 - On-Board Computer](https://www.codewars.com/kata/57961d4e4be9121ec90001bd) | 2 kyu | [csharp/katas/2-kyu/constructing-a-car-number-3-on-board-computer](csharp/katas/2-kyu/constructing-a-car-number-3-on-board-computer/) |
 | [Expression Transpiler](https://www.codewars.com/kata/597ccf7613d879c4cb00000f) | 2 kyu | [csharp/katas/2-kyu/expression-transpiler](csharp/katas/2-kyu/expression-transpiler/) |
 | [Pisano Period - Performance Edition](https://www.codewars.com/kata/65de16794ccda6356de32bfa) | 2 kyu | [csharp/katas/2-kyu/pisano-period-performance-edition](csharp/katas/2-kyu/pisano-period-performance-edition/) |
 | [Power tower modulo m](https://www.codewars.com/kata/5a08b22b32b8b96f4700001c) | 2 kyu | [csharp/katas/2-kyu/power-tower-modulo-m](csharp/katas/2-kyu/power-tower-modulo-m/) |
