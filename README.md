@@ -33,6 +33,7 @@
 | [Wumpus world](https://www.codewars.com/kata/625c70f8a071210030c8e22a) | 2 kyu | [csharp/katas/2-kyu/wumpus-world](csharp/katas/2-kyu/wumpus-world/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/3-kyu/alphametics-solver](csharp/katas/3-kyu/alphametics-solver/) |
 | [Line Safari - Is that a line?](https://www.codewars.com/kata/59c5d0b0a25c8c99ca000237) | 3 kyu | [csharp/katas/3-kyu/line-safari-is-that-a-line](csharp/katas/3-kyu/line-safari-is-that-a-line/) |
+| [Stargate SG-1: Cute and Fuzzy (Improved version)](https://www.codewars.com/kata/59669eba1b229e32a300001a) | 3 kyu | [csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version](csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version/) |
 | [The boolean order](https://www.codewars.com/kata/59eb1e4a0863c7ff7e000008) | 3 kyu | [csharp/katas/3-kyu/the-boolean-order](csharp/katas/3-kyu/the-boolean-order/) |
 | [Upside-Down Numbers - Challenge Edition](https://www.codewars.com/kata/59f98052120be4abfa000304) | 3 kyu | [csharp/katas/3-kyu/upside-down-numbers-challenge-edition](csharp/katas/3-kyu/upside-down-numbers-challenge-edition/) |
 
