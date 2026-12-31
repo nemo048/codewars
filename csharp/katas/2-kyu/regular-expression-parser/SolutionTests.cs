@@ -40,15 +40,28 @@ public class SolutionTests
     [TestCase("a|*b")]
     [TestCase("a|b|c")]
     [TestCase("(a|b|c)")]
-    [TestCase("|a")]
-    [TestCase("a|")]
     [TestCase("a||b")]
-    [TestCase("(a|)b")]
-    [TestCase("a(|b)")]
+    [TestCase("|")]
+    [TestCase("(|)")]
+    [TestCase("||a")]
+    [TestCase("a||")]
+    [TestCase("|*a")]
     [TestCase("((a)")]
     public void RejectsInvalidExpression(string input)
     {
         Assert.That(RegExpParser.parse(input), Is.Null);
+    }
+
+    [TestCase("((Jpqy+TTUi8d)|)", "((Jpqy+TTUi8d)|)")]
+    [TestCase("(|(ab))", "(|(ab))")]
+    [TestCase("a|", "(a|)")]
+    [TestCase("|a", "(|a)")]
+    [TestCase("(a|)b", "((a|)b)")]
+    [TestCase("a(|b)", "(a(|b))")]
+    [TestCase("((ab)|)*", "((ab)|)*")]
+    public void MatchesCodewarsRandomStringsAtGroupBoundaries(string input, string expected)
+    {
+        Assert.That(RegExpParser.parse(input)?.ToString(), Is.EqualTo(expected));
     }
 
     [TestCase("a|(b|c)", "(a|(b|c))")]

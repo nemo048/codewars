@@ -33,7 +33,7 @@ public class RegExpParser
             return true;
         }
 
-        if (token == '|')
+        if (token == '|' && !IsBoundaryPipe(input, index))
         {
             return groups.Peek().StartAlternative();
         }
@@ -60,6 +60,18 @@ public class RegExpParser
         groups.Peek().Items.Add(atom);
 
         return true;
+    }
+
+    private static bool IsBoundaryPipe(string input, int index)
+    {
+        var atStart = index == 0 || input[index - 1] == '(';
+        var atEnd = index + 1 == input.Length || input[index + 1] == ')';
+        if (atStart)
+        {
+            return !atEnd && input[index + 1] is not ('|' or '*');
+        }
+
+        return atEnd && input[index - 1] != '|';
     }
 
     private sealed class Group
