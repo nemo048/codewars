@@ -27,6 +27,7 @@
 | [Pisano Period - Performance Edition](https://www.codewars.com/kata/65de16794ccda6356de32bfa) | 2 kyu | [csharp/katas/2-kyu/pisano-period-performance-edition](csharp/katas/2-kyu/pisano-period-performance-edition/) |
 | [Power tower modulo m](https://www.codewars.com/kata/5a08b22b32b8b96f4700001c) | 2 kyu | [csharp/katas/2-kyu/power-tower-modulo-m](csharp/katas/2-kyu/power-tower-modulo-m/) |
 | [Regular Expression - Check if divisible by 0b111 (7)](https://www.codewars.com/kata/56a73d2194505c29f600002d) | 2 kyu | [csharp/katas/2-kyu/regular-expression-check-if-divisible-by-0b111-7](csharp/katas/2-kyu/regular-expression-check-if-divisible-by-0b111-7/) |
+| [Regular expression parser](https://www.codewars.com/kata/5470c635304c127cad000f0d) | 2 kyu | [csharp/katas/2-kyu/regular-expression-parser](csharp/katas/2-kyu/regular-expression-parser/) |
 | [Symbolic differentiation of prefix expressions](https://www.codewars.com/kata/584daf7215ac503d5a0001ae) | 2 kyu | [csharp/katas/2-kyu/symbolic-differentiation-of-prefix-expressions](csharp/katas/2-kyu/symbolic-differentiation-of-prefix-expressions/) |
 | [The position of a digital string in a infinite digital string](https://www.codewars.com/kata/582c1092306063791c000c00) | 2 kyu | [csharp/katas/2-kyu/the-position-of-a-digital-string-in-a-infinite-digital-string](csharp/katas/2-kyu/the-position-of-a-digital-string-in-a-infinite-digital-string/) |
 | [Wumpus world](https://www.codewars.com/kata/625c70f8a071210030c8e22a) | 2 kyu | [csharp/katas/2-kyu/wumpus-world](csharp/katas/2-kyu/wumpus-world/) |
