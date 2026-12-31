@@ -21,6 +21,7 @@
 | [Blaine is a pain](https://www.codewars.com/kata/59b47ff18bcb77a4d1000076) | 2 kyu | [csharp/katas/2-kyu/blaine-is-a-pain](csharp/katas/2-kyu/blaine-is-a-pain/) |
 | [Constructing a car #3 - On-Board Computer](https://www.codewars.com/kata/57961d4e4be9121ec90001bd) | 2 kyu | [csharp/katas/2-kyu/constructing-a-car-number-3-on-board-computer](csharp/katas/2-kyu/constructing-a-car-number-3-on-board-computer/) |
 | [Expression Transpiler](https://www.codewars.com/kata/597ccf7613d879c4cb00000f) | 2 kyu | [csharp/katas/2-kyu/expression-transpiler](csharp/katas/2-kyu/expression-transpiler/) |
+| [Parsing and evaluation of mathematical expressions](https://www.codewars.com/kata/564d9ebde30917684f000048) | 2 kyu | [csharp/katas/2-kyu/parsing-and-evaluation-of-mathematical-expressions](csharp/katas/2-kyu/parsing-and-evaluation-of-mathematical-expressions/) |
 | [Pisano Period - Performance Edition](https://www.codewars.com/kata/65de16794ccda6356de32bfa) | 2 kyu | [csharp/katas/2-kyu/pisano-period-performance-edition](csharp/katas/2-kyu/pisano-period-performance-edition/) |
 | [Power tower modulo m](https://www.codewars.com/kata/5a08b22b32b8b96f4700001c) | 2 kyu | [csharp/katas/2-kyu/power-tower-modulo-m](csharp/katas/2-kyu/power-tower-modulo-m/) |
 | [Regular Expression - Check if divisible by 0b111 (7)](https://www.codewars.com/kata/56a73d2194505c29f600002d) | 2 kyu | [csharp/katas/2-kyu/regular-expression-check-if-divisible-by-0b111-7](csharp/katas/2-kyu/regular-expression-check-if-divisible-by-0b111-7/) |
