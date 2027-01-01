@@ -40,6 +40,7 @@
 | [My BEDMAS Approved Calculator](https://www.codewars.com/kata/56a14b6b56e5917073000022) | 3 kyu | [csharp/katas/3-kyu/my-bedmas-approved-calculator](csharp/katas/3-kyu/my-bedmas-approved-calculator/) |
 | [N-Parasitic Numbers Ending in N](https://www.codewars.com/kata/55df87b23ed27f40b90001e5) | 3 kyu | [csharp/katas/3-kyu/n-parasitic-numbers-ending-in-n](csharp/katas/3-kyu/n-parasitic-numbers-ending-in-n/) |
 | [Path Finder #3: the Alpinist](https://www.codewars.com/kata/576986639772456f6f00030c) | 3 kyu | [csharp/katas/3-kyu/path-finder-number-3-the-alpinist](csharp/katas/3-kyu/path-finder-number-3-the-alpinist/) |
+| [Prime Streaming (PG-13)](https://www.codewars.com/kata/5519a584a73e70fa570005f5) | 3 kyu | [csharp/katas/3-kyu/prime-streaming-pg-13](csharp/katas/3-kyu/prime-streaming-pg-13/) |
 | [Rail Fence Cipher: Encoding and Decoding](https://www.codewars.com/kata/58c5577d61aefcf3ff000081) | 3 kyu | [csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding](csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding/) |
 | [Screen Locking Patterns](https://www.codewars.com/kata/585894545a8a07255e0002f1) | 3 kyu | [csharp/katas/3-kyu/screen-locking-patterns](csharp/katas/3-kyu/screen-locking-patterns/) |
 | [Stargate SG-1: Cute and Fuzzy (Improved version)](https://www.codewars.com/kata/59669eba1b229e32a300001a) | 3 kyu | [csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version](csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version/) |
