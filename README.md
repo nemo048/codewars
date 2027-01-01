@@ -32,6 +32,7 @@
 | [The position of a digital string in a infinite digital string](https://www.codewars.com/kata/582c1092306063791c000c00) | 2 kyu | [csharp/katas/2-kyu/the-position-of-a-digital-string-in-a-infinite-digital-string](csharp/katas/2-kyu/the-position-of-a-digital-string-in-a-infinite-digital-string/) |
 | [Wumpus world](https://www.codewars.com/kata/625c70f8a071210030c8e22a) | 2 kyu | [csharp/katas/2-kyu/wumpus-world](csharp/katas/2-kyu/wumpus-world/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/3-kyu/alphametics-solver](csharp/katas/3-kyu/alphametics-solver/) |
+| [Battleship field validator](https://www.codewars.com/kata/52bb6539a4cf1b12d90005b7) | 3 kyu | [csharp/katas/3-kyu/battleship-field-validator](csharp/katas/3-kyu/battleship-field-validator/) |
 | [Create a simple Class at Runtime](https://www.codewars.com/kata/589394ae1a880832e2000092) | 3 kyu | [csharp/katas/3-kyu/create-a-simple-class-at-runtime](csharp/katas/3-kyu/create-a-simple-class-at-runtime/) |
 | [Do not loose at tic-tac-toe!](https://www.codewars.com/kata/57bc5e0471f2ff9233000005) | 3 kyu | [csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe](csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe/) |
 | [Esolang Interpreters #4 - Boolfuck Interpreter](https://www.codewars.com/kata/5861487fdb20cff3ab000030) | 3 kyu | [csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter](csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter/) |
