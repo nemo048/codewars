@@ -37,6 +37,7 @@
 | [Rail Fence Cipher: Encoding and Decoding](https://www.codewars.com/kata/58c5577d61aefcf3ff000081) | 3 kyu | [csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding](csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding/) |
 | [Stargate SG-1: Cute and Fuzzy (Improved version)](https://www.codewars.com/kata/59669eba1b229e32a300001a) | 3 kyu | [csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version](csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version/) |
 | [The boolean order](https://www.codewars.com/kata/59eb1e4a0863c7ff7e000008) | 3 kyu | [csharp/katas/3-kyu/the-boolean-order](csharp/katas/3-kyu/the-boolean-order/) |
+| [The Lift](https://www.codewars.com/kata/58905bfa1decb981da00009e) | 3 kyu | [csharp/katas/3-kyu/the-lift](csharp/katas/3-kyu/the-lift/) |
 | [Upside-Down Numbers - Challenge Edition](https://www.codewars.com/kata/59f98052120be4abfa000304) | 3 kyu | [csharp/katas/3-kyu/upside-down-numbers-challenge-edition](csharp/katas/3-kyu/upside-down-numbers-challenge-edition/) |
 
 ## Быстрый старт для C#
