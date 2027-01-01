@@ -36,6 +36,7 @@
 | [Do not loose at tic-tac-toe!](https://www.codewars.com/kata/57bc5e0471f2ff9233000005) | 3 kyu | [csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe](csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe/) |
 | [Esolang Interpreters #4 - Boolfuck Interpreter](https://www.codewars.com/kata/5861487fdb20cff3ab000030) | 3 kyu | [csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter](csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter/) |
 | [Graphics 04: Complete Function Grapher (~15 Lines of Code?!)](https://www.codewars.com/kata/56bb0aa60e8b298832000bfa) | 3 kyu | [csharp/katas/3-kyu/graphics-04-complete-function-grapher-~15-lines-of-code](csharp/katas/3-kyu/graphics-04-complete-function-grapher-~15-lines-of-code/) |
+| [Last digit of a huge number](https://www.codewars.com/kata/5518a860a73e708c0a000027) | 3 kyu | [csharp/katas/3-kyu/last-digit-of-a-huge-number](csharp/katas/3-kyu/last-digit-of-a-huge-number/) |
 | [Line Safari - Is that a line?](https://www.codewars.com/kata/59c5d0b0a25c8c99ca000237) | 3 kyu | [csharp/katas/3-kyu/line-safari-is-that-a-line](csharp/katas/3-kyu/line-safari-is-that-a-line/) |
 | [My BEDMAS Approved Calculator](https://www.codewars.com/kata/56a14b6b56e5917073000022) | 3 kyu | [csharp/katas/3-kyu/my-bedmas-approved-calculator](csharp/katas/3-kyu/my-bedmas-approved-calculator/) |
 | [N-Parasitic Numbers Ending in N](https://www.codewars.com/kata/55df87b23ed27f40b90001e5) | 3 kyu | [csharp/katas/3-kyu/n-parasitic-numbers-ending-in-n](csharp/katas/3-kyu/n-parasitic-numbers-ending-in-n/) |
