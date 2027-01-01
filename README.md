@@ -33,6 +33,7 @@
 | [Wumpus world](https://www.codewars.com/kata/625c70f8a071210030c8e22a) | 2 kyu | [csharp/katas/2-kyu/wumpus-world](csharp/katas/2-kyu/wumpus-world/) |
 | [Alphametics Solver](https://www.codewars.com/kata/5b5fe164b88263ad3d00250b) | 3 kyu | [csharp/katas/3-kyu/alphametics-solver](csharp/katas/3-kyu/alphametics-solver/) |
 | [Create a simple Class at Runtime](https://www.codewars.com/kata/589394ae1a880832e2000092) | 3 kyu | [csharp/katas/3-kyu/create-a-simple-class-at-runtime](csharp/katas/3-kyu/create-a-simple-class-at-runtime/) |
+| [Do not loose at tic-tac-toe!](https://www.codewars.com/kata/57bc5e0471f2ff9233000005) | 3 kyu | [csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe](csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe/) |
 | [Esolang Interpreters #4 - Boolfuck Interpreter](https://www.codewars.com/kata/5861487fdb20cff3ab000030) | 3 kyu | [csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter](csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter/) |
 | [Line Safari - Is that a line?](https://www.codewars.com/kata/59c5d0b0a25c8c99ca000237) | 3 kyu | [csharp/katas/3-kyu/line-safari-is-that-a-line](csharp/katas/3-kyu/line-safari-is-that-a-line/) |
 | [Rail Fence Cipher: Encoding and Decoding](https://www.codewars.com/kata/58c5577d61aefcf3ff000081) | 3 kyu | [csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding](csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding/) |
