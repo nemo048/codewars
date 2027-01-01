@@ -36,6 +36,7 @@
 | [Do not loose at tic-tac-toe!](https://www.codewars.com/kata/57bc5e0471f2ff9233000005) | 3 kyu | [csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe](csharp/katas/3-kyu/do-not-loose-at-tic-tac-toe/) |
 | [Esolang Interpreters #4 - Boolfuck Interpreter](https://www.codewars.com/kata/5861487fdb20cff3ab000030) | 3 kyu | [csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter](csharp/katas/3-kyu/esolang-interpreters-number-4-boolfuck-interpreter/) |
 | [Line Safari - Is that a line?](https://www.codewars.com/kata/59c5d0b0a25c8c99ca000237) | 3 kyu | [csharp/katas/3-kyu/line-safari-is-that-a-line](csharp/katas/3-kyu/line-safari-is-that-a-line/) |
+| [Path Finder #3: the Alpinist](https://www.codewars.com/kata/576986639772456f6f00030c) | 3 kyu | [csharp/katas/3-kyu/path-finder-number-3-the-alpinist](csharp/katas/3-kyu/path-finder-number-3-the-alpinist/) |
 | [Rail Fence Cipher: Encoding and Decoding](https://www.codewars.com/kata/58c5577d61aefcf3ff000081) | 3 kyu | [csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding](csharp/katas/3-kyu/rail-fence-cipher-encoding-and-decoding/) |
 | [Screen Locking Patterns](https://www.codewars.com/kata/585894545a8a07255e0002f1) | 3 kyu | [csharp/katas/3-kyu/screen-locking-patterns](csharp/katas/3-kyu/screen-locking-patterns/) |
 | [Stargate SG-1: Cute and Fuzzy (Improved version)](https://www.codewars.com/kata/59669eba1b229e32a300001a) | 3 kyu | [csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version](csharp/katas/3-kyu/stargate-sg-1-cute-and-fuzzy-improved-version/) |
